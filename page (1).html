@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>School page</title><meta name="robots" content="noindex">
+<style>:root{--bg:#fdf6e3;--pri:#6a1b2a;--onp:#ffffff;--card:#ffffff;--tx:#2b2b2b;--mut:#6b6b6b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,Arial,sans-serif}
+header{background:var(--pri);color:var(--onp);padding:12px 16px}header .w{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}header .c{flex:1;text-align:center;min-width:0}header a{color:var(--onp);text-decoration:none}header img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.9);flex:none}header b{display:block;font-size:19px;line-height:1.2}header small{opacity:.9}nav{background:rgba(128,128,128,.14)}nav .w{max-width:720px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px}nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--tx);border:1px solid rgba(128,128,128,.4);font-size:14px}nav a.on{background:var(--pri);color:var(--onp);border-color:var(--pri)}footer{max-width:720px;margin:0 auto;padding:0 16px 30px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px}.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+h1{margin:.2em 0 .6em;font-size:26px;line-height:1.2}h2{font-size:21px;margin:1.2em 0 .4em}h3{font-size:18px;margin:1em 0 .3em}p{margin:.6em 0}
+.pgb{display:inline-block;background:var(--pri);color:var(--onp)!important;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;margin:6px 6px 6px 0}
+img{max-width:100%;height:auto;border-radius:10px;margin:8px 0}.pgt{overflow-x:auto}table{border-collapse:collapse;min-width:100%}th,td{border:1px solid rgba(128,128,128,.4);padding:7px 10px;text-align:left}th{background:rgba(128,128,128,.15)}a{color:var(--pri)}.m{color:var(--mut);font-size:14px}
+</style></head><body><header><div class="w"><img id="lg" alt="" hidden><div class="c"><a id="bk" href="index.html"><b class="siN">School</b></a><small class="siM"></small></div><img id="lg2" alt="" hidden></div></header><nav><div class="w" id="nv"><a id="hm" href="index.html">Home</a></div></nav>
+<main><div class="card"><h1 id="pt">Loading&hellip;</h1><div id="pc"></div></div></main><footer class="m"><span class="siN"></span><br><span class="siA"></span></footer>
+<script>
+function ooPage(tx,mt){
+var OKU=/^(https:\/\/[^\s]+|[A-Za-z0-9_.\/-]+\.html(\?[A-Za-z0-9_=&.-]*)?|tel:[+0-9]+|mailto:[^\s]+)$/;
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function lk(a,u){a.setAttribute("href",u);if(/^https:/.test(u)){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}}
+function inl(p,s){var re=/\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g,i=0,m;s=String(s);while((m=re.exec(s))){if(m.index>i)p.appendChild(document.createTextNode(s.slice(i,m.index)));if(m[1]!==undefined){var b=el("b");b.textContent=m[1];p.appendChild(b)}else if(OKU.test(m[3])){var a=el("a");a.textContent=m[2];lk(a,m[3]);p.appendChild(a)}else p.appendChild(document.createTextNode(m[0]));i=re.lastIndex}if(i<s.length)p.appendChild(document.createTextNode(s.slice(i)))}
+mt.textContent="";var L=String(tx||"").replace(/\r/g,"").split("\n"),i=0;
+while(i<L.length){var t=L[i].trim();
+if(!t){i++;continue}
+if(/^---+$/.test(t)){mt.appendChild(el("hr"));i++;continue}
+if(/^## /.test(t)){var h3=el("h3");inl(h3,t.slice(3));mt.appendChild(h3);i++;continue}
+if(/^# /.test(t)){var h2=el("h2");inl(h2,t.slice(2));mt.appendChild(h2);i++;continue}
+var bm=t.match(/^\[\[button:\s*(.+?)\s*\|\s*(\S+?)\s*\]\]$/);
+if(bm){if(OKU.test(bm[2])){var a2=el("a","pgb");a2.textContent=bm[1];lk(a2,bm[2]);mt.appendChild(a2)}i++;continue}
+var im=t.match(/^!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)$/);
+if(im){var g=el("img");g.setAttribute("src",im[2]);g.setAttribute("alt",im[1]);g.setAttribute("loading","lazy");mt.appendChild(g);i++;continue}
+if(/^- /.test(t)){var ul=el("ul");while(i<L.length&&/^- /.test(L[i].trim())){var li=el("li");inl(li,L[i].trim().slice(2));ul.appendChild(li);i++}mt.appendChild(ul);continue}
+if(/^\|/.test(t)){var tb=el("table"),first=true,wr=el("div","pgt");while(i<L.length&&/^\|/.test(L[i].trim())){var ln=L[i].trim();if(!/^[\s|:-]+$/.test(ln)){var tr=el("tr"),cs=ln.replace(/^\||\|$/g,"").split("|"),fr=first;cs.forEach(function(c){var td=el(fr?"th":"td");inl(td,c.trim());tr.appendChild(td)});tb.appendChild(tr);first=false}i++}wr.appendChild(tb);mt.appendChild(wr);continue}
+var pp=el("p");inl(pp,t);i++;while(i<L.length&&L[i].trim()&&!/^(#|- |\||---|\[\[button|!\[)/.test(L[i].trim())){pp.appendChild(document.createElement("br"));inl(pp,L[i].trim());i++}mt.appendChild(pp)}}
+
+(function(){
+var q=new URLSearchParams(location.search),PID=(q.get("p")||"").replace(/[^A-Za-z0-9]/g,""),SCH=(q.get("school")||"").replace(/[^A-Za-z0-9_-]/g,""),
+FB={apiKey:"AIzaSyDfpgCrYIkDoFvZgMsb1eYY5D_JtFFu4p0",projectId:"oldoinyo-portal"};
+if(q.get("fbk")&&q.get("fbp")&&SCH)FB={apiKey:q.get("fbk"),projectId:q.get("fbp")};
+var DOC=SCH?"t~"+SCH+"~school~main":"school~main",U="https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents/eh/"+encodeURIComponent(DOC),tk="",busy=0,CK="oo-pg-"+FB.projectId+"-"+DOC;
+document.getElementById("bk").setAttribute("href","index.html"+(SCH?"?school="+SCH:""));
+function hex(x){return/^#[0-9a-fA-F]{6}$/.test(String(x||""))}
+function auth(){return tk?Promise.resolve(tk):fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:'{"returnSecureToken":true}'}).then(function(r){return r.json()}).then(function(j){tk=j.idToken||"";return tk}).catch(function(){return""})}
+function show(d){try{var th=d.theme||{},R=document.documentElement.style;[["bg","--bg"],["pri","--pri"],["onp","--onp"],["card","--card"],["tx","--tx"],["mut","--mut"]].forEach(function(p){if(hex(th[p[0]]))R.setProperty(p[1],th[p[0]])});
+var n=d.info&&d.info.name,I=d.info||{},e,i;if(n){e=document.querySelectorAll(".siN");for(i=0;i<e.length;i++)e[i].textContent=n}
+e=document.querySelectorAll(".siM");for(i=0;i<e.length;i++)e[i].textContent=I.motto?"\u201c"+I.motto+"\u201d":"";e=document.querySelectorAll(".siA");for(i=0;i<e.length;i++)e[i].textContent=I.addr||"";
+var lg=document.getElementById("lg"),L0=String(d.logo||"");if(/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(L0)||/^https:\/\/\S+$/.test(L0)){var lg2=document.getElementById("lg2");lg.src=L0;lg.hidden=false;lg2.src=L0;lg2.hidden=false}else{lg.hidden=true;document.getElementById("lg2").hidden=true}
+var QS=(SCH?"school="+SCH:"")+(q.get("fbk")&&q.get("fbp")&&SCH?"&fbk="+encodeURIComponent(q.get("fbk"))+"&fbp="+encodeURIComponent(q.get("fbp")):""),nv=document.getElementById("nv");nv.textContent="";var h0=document.createElement("a");h0.href="index.html"+(QS?"?"+QS:"");h0.textContent="Home";nv.appendChild(h0);
+((d.ctl&&d.ctl.pages)||[]).filter(function(x){return x.pub!==false}).forEach(function(x){var a=document.createElement("a");a.href="page.html?"+(QS?QS+"&":"")+"p="+encodeURIComponent(x.id);a.textContent=x.t;if(x.id===PID)a.className="on";nv.appendChild(a)});
+var P=((d.ctl&&d.ctl.pages)||[]).filter(function(x){return x.id===PID&&x.pub!==false})[0],t=document.getElementById("pt"),c=document.getElementById("pc");
+if(!P){t.textContent="This page is not available";c.textContent="";document.title=(n||"School");return}
+t.textContent=P.t;document.title=P.t+(n?" - "+n:"");ooPage(P.c,c)}catch(e){}}
+function get(){if(busy)return;busy=1;fetch(U+"?key="+FB.apiKey).then(function(r){if(r.ok)return r;return auth().then(function(t){return t?fetch(U,{headers:{Authorization:"Bearer "+t}}):null})}).then(function(r){if(r&&!r.ok)tk="";return r&&r.ok?r.json():null}).then(function(j){if(!j||!j.fields||!j.fields.json)return;var s=j.fields.json.stringValue,d=JSON.parse(s);try{localStorage.setItem(CK,s)}catch(e){}show(d)}).catch(function(){}).then(function(){busy=0})}
+try{var c0=localStorage.getItem(CK);if(c0)show(JSON.parse(c0))}catch(e){}
+get();setInterval(function(){if(!document.hidden)get()},3000);document.addEventListener("visibilitychange",function(){if(!document.hidden)get()})})();
+</script></body></html>
