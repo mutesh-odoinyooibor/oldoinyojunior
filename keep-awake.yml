@@ -1,0 +1,16 @@
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '0 6 */3 * *'   # every 3 days at 06:00 UTC
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contact the database
+        run: |
+          curl -sS --fail --retry 3 -X POST \
+            "https://aetgrpmydsnczewaqado.supabase.co/rest/v1/rpc/oo_pub" \
+            -H "apikey: sb_publishable_6wIUwfVDSX9fFr3IIp6SuA_BHzE1bNn" \
+            -H "Authorization: Bearer sb_publishable_6wIUwfVDSX9fFr3IIp6SuA_BHzE1bNn" \
+            -H "Content-Type: application/json" -d '{}' -o /dev/null -w "HTTP %{http_code}\n"
