@@ -1,4 +1,4 @@
-name: Keep Supabase awake
+name: Keep awake and enabled
 on:
   schedule:
     - cron: '0 6 */3 * *'
